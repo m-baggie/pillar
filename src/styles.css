@@ -1,0 +1,60 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Monaco', 'Courier New', monospace;
+  background: #1a1a1a;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#app {
+  text-align: center;
+}
+
+#word-display {
+  font-size: 4rem;
+  letter-spacing: 0.5rem;
+  margin-bottom: 4rem;
+}
+
+.letter {
+  display: inline-block;
+  transition: color 0.1s ease;
+}
+
+.letter-correct {
+  color: #2ecc71;
+}
+
+.letter-error {
+  animation: glitch 150ms;
+}
+
+@keyframes glitch {
+  0%, 100% {
+    color: #e74c3c;
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+.caterpillar {
+  width: 200px;
+  height: 60px;
+  margin: 0 auto;
+  background: #2ecc71;
+  border-radius: 30px;
+  position: relative;
+}
