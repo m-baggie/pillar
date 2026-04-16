@@ -36,4 +36,12 @@ describe('TypingState', () => {
     const states = state.getLetterStates()
     expect(states[0]).toBe('incorrect')
   })
+
+  it('clears error state at position', () => {
+    state.processKey('x')
+    expect(state.getLetterStates()[0]).toBe('incorrect')
+
+    state.clearError(0)
+    expect(state.getLetterStates()[0]).toBe('pending')
+  })
 })

@@ -33,4 +33,10 @@ export class TypingState {
   getCurrentWord(): string {
     return this.word
   }
+
+  clearError(position: number): void {
+    if (this.letterStates[position] === 'incorrect') {
+      this.letterStates[position] = 'pending'
+    }
+  }
 }
