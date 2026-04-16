@@ -44,6 +44,7 @@ const inputHandler = new InputHandler((key) => {
   const newStates = typingState.getLetterStates()
   if (newStates[prevPosition] === 'incorrect') {
     errorAnimator.triggerError(prevPosition)
+    caterpillarAnimator.onError()
   }
 
   if (typingState.isComplete()) {

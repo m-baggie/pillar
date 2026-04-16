@@ -74,3 +74,19 @@ body {
     transform: translateX(0);
   }
 }
+
+.caterpillar-stutter {
+  animation: stutter 300ms ease-in-out;
+}
+
+@keyframes stutter {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
