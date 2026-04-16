@@ -18,12 +18,14 @@ export class Renderer {
     const letters = this.container.querySelectorAll('.letter')
 
     letters.forEach((letter, index) => {
-      letter.classList.remove('letter-correct', 'letter-error')
+      letter.classList.remove('letter-correct', 'letter-error', 'letter-pending')
 
       if (states[index] === 'correct') {
         letter.classList.add('letter-correct')
       } else if (states[index] === 'incorrect') {
         letter.classList.add('letter-error')
+      } else {
+        letter.classList.add('letter-pending')
       }
     })
   }
