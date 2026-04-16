@@ -35,7 +35,7 @@ function loadNextWord() {
 
 renderer.renderWord(typingState.getCurrentWord())
 
-const inputHandler = new InputHandler((key) => {
+new InputHandler((key) => {
   const prevPosition = typingState.getCurrentPosition()
 
   typingState.processKey(key)

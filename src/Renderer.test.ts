@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Renderer } from './Renderer'
-import { CharacterState } from './TypingState'
 
 describe('Renderer', () => {
   let container: HTMLElement

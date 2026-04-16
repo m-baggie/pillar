@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { TypingState, CharacterState } from './TypingState'
+import { TypingState } from './TypingState'
 
 describe('TypingState', () => {
   let state: TypingState
