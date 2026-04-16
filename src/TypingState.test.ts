@@ -44,4 +44,17 @@ describe('TypingState', () => {
     state.clearError(0)
     expect(state.getLetterStates()[0]).toBe('pending')
   })
+
+  it('detects when all letters typed correctly', () => {
+    expect(state.isComplete()).toBe(false)
+
+    state.processKey('c')
+    expect(state.isComplete()).toBe(false)
+
+    state.processKey('a')
+    expect(state.isComplete()).toBe(false)
+
+    state.processKey('t')
+    expect(state.isComplete()).toBe(true)
+  })
 })

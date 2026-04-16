@@ -39,4 +39,8 @@ export class TypingState {
       this.letterStates[position] = 'pending'
     }
   }
+
+  isComplete(): boolean {
+    return this.position === this.word.length
+  }
 }
