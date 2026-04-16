@@ -1,3 +1,5 @@
+import { CharacterState } from './TypingState'
+
 export class Renderer {
   constructor(private container: HTMLElement) {}
 
@@ -10,5 +12,19 @@ export class Renderer {
       span.textContent = char
       this.container.appendChild(span)
     }
+  }
+
+  updateLetterStates(states: CharacterState[]): void {
+    const letters = this.container.querySelectorAll('.letter')
+
+    letters.forEach((letter, index) => {
+      letter.classList.remove('letter-correct', 'letter-error')
+
+      if (states[index] === 'correct') {
+        letter.classList.add('letter-correct')
+      } else if (states[index] === 'incorrect') {
+        letter.classList.add('letter-error')
+      }
+    })
   }
 }

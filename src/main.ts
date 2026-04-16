@@ -1,5 +1,6 @@
 import { Renderer } from './Renderer'
 import { InputHandler } from './InputHandler'
+import { TypingState } from './TypingState'
 
 const container = document.getElementById('word-display')
 if (!container) {
@@ -7,8 +8,11 @@ if (!container) {
 }
 
 const renderer = new Renderer(container)
-renderer.renderWord('cat')
+const typingState = new TypingState('cat')
+
+renderer.renderWord(typingState.getCurrentWord())
 
 const inputHandler = new InputHandler((key) => {
-  console.log('Key pressed:', key)
+  typingState.processKey(key)
+  renderer.updateLetterStates(typingState.getLetterStates())
 })
