@@ -3,8 +3,8 @@ import { InputHandler } from './InputHandler'
 import { TypingState } from './TypingState'
 import { ErrorAnimator } from './ErrorAnimator'
 import { CaterpillarAnimator } from './CaterpillarAnimator'
-import { WordProvider } from './WordProvider'
-import { EASY_WORDS } from './words'
+import { WordProvider, DifficultyLevel } from './WordProvider'
+import { WORDS_BY_DIFFICULTY } from './words'
 
 const container = document.getElementById('word-display')
 if (!container) {
@@ -17,7 +17,7 @@ if (!caterpillarElement) {
 }
 
 const renderer = new Renderer(container)
-const wordProvider = new WordProvider(EASY_WORDS)
+const wordProvider = new WordProvider(WORDS_BY_DIFFICULTY, 'easy')
 let typingState = new TypingState(wordProvider.nextWord())
 
 const errorAnimator = new ErrorAnimator((position) => {
@@ -53,4 +53,17 @@ const inputHandler = new InputHandler((key) => {
       loadNextWord()
     }, 500)
   }
+})
+
+const difficultyButtons = document.querySelectorAll('.difficulty-btn')
+difficultyButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const difficulty = button.getAttribute('data-difficulty') as DifficultyLevel
+
+    difficultyButtons.forEach((btn) => btn.classList.remove('active'))
+    button.classList.add('active')
+
+    wordProvider.setDifficulty(difficulty)
+    loadNextWord()
+  })
 })

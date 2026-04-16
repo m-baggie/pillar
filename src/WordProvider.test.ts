@@ -35,3 +35,33 @@ describe('WordProvider', () => {
     expect(seenWords.has('dog')).toBe(true)
   })
 })
+
+describe('WordProvider with difficulty', () => {
+  const wordsByDifficulty = {
+    easy: ['cat', 'dog', 'run'],
+    medium: ['garden', 'window', 'castle'],
+    hard: ['adventure', 'challenge', 'elaborate'],
+  }
+
+  it('provides words from correct difficulty level', () => {
+    const provider = new WordProvider(wordsByDifficulty, 'medium')
+
+    const word = provider.nextWord()
+    expect(wordsByDifficulty.medium).toContain(word)
+  })
+
+  it('switches difficulty levels', () => {
+    const provider = new WordProvider(wordsByDifficulty, 'easy')
+
+    provider.setDifficulty('hard')
+    const word = provider.nextWord()
+    expect(wordsByDifficulty.hard).toContain(word)
+  })
+
+  it('defaults to easy difficulty', () => {
+    const provider = new WordProvider(wordsByDifficulty)
+
+    const word = provider.nextWord()
+    expect(wordsByDifficulty.easy).toContain(word)
+  })
+})

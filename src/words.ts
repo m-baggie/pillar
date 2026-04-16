@@ -51,3 +51,9 @@ export const HARD_WORDS = [
   'Operation',
   'wonderful',
 ]
+
+export const WORDS_BY_DIFFICULTY = {
+  easy: EASY_WORDS,
+  medium: MEDIUM_WORDS,
+  hard: HARD_WORDS,
+}
