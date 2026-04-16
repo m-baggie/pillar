@@ -2,12 +2,18 @@ import { Renderer } from './Renderer'
 import { InputHandler } from './InputHandler'
 import { TypingState } from './TypingState'
 import { ErrorAnimator } from './ErrorAnimator'
+import { CaterpillarAnimator } from './CaterpillarAnimator'
 import { WordProvider } from './WordProvider'
 import { EASY_WORDS } from './words'
 
 const container = document.getElementById('word-display')
 if (!container) {
   throw new Error('Word display container not found')
+}
+
+const caterpillarElement = document.getElementById('caterpillar')
+if (!caterpillarElement) {
+  throw new Error('Caterpillar element not found')
 }
 
 const renderer = new Renderer(container)
@@ -18,6 +24,8 @@ const errorAnimator = new ErrorAnimator((position) => {
   typingState.clearError(position)
   renderer.updateLetterStates(typingState.getLetterStates())
 })
+
+const caterpillarAnimator = new CaterpillarAnimator(caterpillarElement)
 
 function loadNextWord() {
   const word = wordProvider.nextWord()
@@ -39,6 +47,7 @@ const inputHandler = new InputHandler((key) => {
   }
 
   if (typingState.isComplete()) {
+    caterpillarAnimator.onWordComplete()
     setTimeout(() => {
       loadNextWord()
     }, 500)

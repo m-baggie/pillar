@@ -58,3 +58,19 @@ body {
   border-radius: 30px;
   position: relative;
 }
+
+.caterpillar-crawl {
+  animation: crawl 500ms ease-out;
+}
+
+@keyframes crawl {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(30px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
